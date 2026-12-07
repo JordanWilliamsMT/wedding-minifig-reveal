@@ -1,6 +1,6 @@
 // Offline shell: precache everything on install, serve cache-first, drop old caches on activate.
 // VERSION is stamped by tools/process-figs.mjs (a hash of the app files, guests.json and every fig).
-const VERSION = '1191245772b5';
+const VERSION = '4f35702be6a3';
 const CACHE = `fig-reveal-${VERSION}`;
 
 // App shell, fonts and icons; every fig in guests.json is added at install.
@@ -16,7 +16,10 @@ const SHELL = [
   'guests.json',
   'fonts/playfair-display-700.woff2',
   'fonts/prata-400.woff2',
-  'img/floral-corner.svg',
+  'img/floral-left.webp',
+  'img/floral-left.png',
+  'img/floral-right.webp',
+  'img/floral-right.png',
   'img/icon.svg',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',

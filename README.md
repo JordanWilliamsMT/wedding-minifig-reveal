@@ -12,32 +12,32 @@ What is in the folder:
 | `index.html`, `css/`, `js/` | The app |
 | `renders/` | Your fig renders, one PNG per guest (the image script reads these) |
 | `figs/` | The cut-out figs the app shows (the image script writes these) |
-| `guests.json` | Names, family groups and order (the script writes it, you edit it) |
+| `guests.json` | Names and order (the script writes it, you edit it) |
 | `tools/process-figs.mjs` | The image script |
 | `sw.js`, `manifest.webmanifest`, `icons/` | What makes it installable and offline |
 | `fonts/` | Playfair Display and Prata, self-hosted (licence in `fonts/OFL.txt`) |
 | `img/` | The floral corners and the app icon artwork |
 
-The four renders in `renders/` now (`Sample 1.png` to `Sample 4.png`) are placeholders from the studio's samples, in two made-up groups. Delete them when your own renders go in (see below), then run the script.
+Every guest is in `renders/` now, shown in one alphabetical grid. Most still use the placeholder fig (an olive silhouette with a "?", from `tools/placeholder-render.png`). To swap one for the real render, save the render over that guest's file (same name, e.g. `renders/Matt.png`) and run the script.
 
 ## Add or rename a guest
-- **Add:** export the render as a PNG named with the guest's name, for example `Matt.png` or `Dan Stoodley.png`, on the flat light grey background (#EDEDED), and put it in `renders/`. Then run the image script. The guest appears under "Unsorted" at the end until you give them a group.
+- **Add:** export the render as a PNG named with the guest's name, for example `Matt.png` or `Dan Stoodley.png`, on the flat light grey background (#EDEDED), and put it in `renders/`. Then run the image script. The guest slots into the grid alphabetically. No render yet? Copy `tools/placeholder-render.png` to `renders/<Name>.png`.
 - **Rename on screen:** change `name` for that guest in `guests.json`. The file name can stay as it is.
-- **Rename the file:** the script treats a renamed file as a new guest, so copy their `group` and `order` across in `guests.json` after the run (it reports the old file as gone).
+- **Rename the file:** the script treats a renamed file as a new guest, so copy any `group` or `order` you set across in `guests.json` after the run (it reports the old file as gone).
 - **Remove:** delete their PNG from `renders/` and run the script. It removes them from `guests.json` and deletes their old figs.
 
 Use full names where first names clash (there are three Dans). The script warns when two guests share a display name.
 
-## Edit groups and order in guests.json
+## Edit names and order in guests.json
 Each guest is one entry:
 
 ```json
-{ "id": "dan-stoodley", "file": "Dan Stoodley.png", "name": "Dan Stoodley", "group": "Becky, Dan, Noah & Isla", "order": 12 }
+{ "id": "dan-stoodley", "file": "Dan Stoodley.png", "name": "Dan Stoodley", "group": "", "order": 1 }
 ```
 
 - `name`: what the guest sees under their bag and on the reveal.
-- `group`: the family heading the bag sits under. Guests with the same `group` text sit together, so spell it the same way each time.
-- `order`: a number. Groups appear in the order of their lowest number, and guests inside a group in number order. Give Jordan, Leigh and Quinn the lowest numbers so their group comes first.
+- `group`: leave it `""` for the plain alphabetical grid. If you ever want headings back, guests with the same `group` text sit together under it.
+- `order`: everyone is `1`, so the grid is alphabetical by `name`. A lower number puts a guest (or group) earlier.
 - `keepEnclosed` (optional): set to `true` if the script cut a hole in a guest's outfit that should not be there (see the next section).
 - Leave `id` and `file` alone: the script sets them from the file name.
 

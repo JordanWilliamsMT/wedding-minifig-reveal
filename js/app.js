@@ -71,7 +71,9 @@ function renderGroups(groups) {
   wrap.className = 'guests__groups';
   groups.forEach((group) => {
     const section = $('#group-template').content.firstElementChild.cloneNode(true);
-    section.querySelector('.group__title').textContent = group.name;
+    const title = section.querySelector('.group__title');
+    title.textContent = group.name;
+    title.hidden = !group.name; // no group text: one plain alphabetical grid, no heading
     const tiles = section.querySelector('.group__tiles');
     group.members.forEach((guest) => tiles.append(makeTile(guest)));
     wrap.append(section);
@@ -97,7 +99,7 @@ function layoutHeight(groups, tileW, availW) {
     const cols = Math.min(group.members.length, maxCols);
     const rows = Math.ceil(group.members.length / cols);
     const w = Math.min(availW, Math.max(cols * tileW + (cols - 1) * GRID.tileGap, group.titleW));
-    const h = GRID.headingH + rows * tileH + (rows - 1) * GRID.tileGap;
+    const h = (group.name ? GRID.headingH : 0) + rows * tileH + (rows - 1) * GRID.tileGap;
     if (rowW > 0 && rowW + GRID.groupGapX + w > availW) {
       total += rowH + GRID.groupGapY;
       rowW = 0;
