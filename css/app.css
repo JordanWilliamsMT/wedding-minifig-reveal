@@ -235,6 +235,8 @@ button {
   white-space: nowrap;
 }
 
+.group__title[hidden] { display: none; }
+
 .group__tiles {
   display: grid;
   grid-template-columns: repeat(var(--mt-cols, 1), var(--mt-tile-w));

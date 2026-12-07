@@ -23,7 +23,7 @@ const SETTINGS = {
   pngColours: 256, // palette PNG keeps the fallback small
   pngQuality: 90,
   budgetMB: 30, // whole figs/ folder
-  defaults: { group: 'Unsorted', order: 999 },
+  defaults: { group: '', order: 1 }, // empty group = no heading; same order = alphabetical by name
 };
 
 const ICONS = [
@@ -251,7 +251,7 @@ function printReport(rows, report, version, totalBytes) {
   });
   const mb = totalBytes / (1024 * 1024);
   console.log(`\nfigs/ total: ${mb.toFixed(1)} MB${mb > SETTINGS.budgetMB ? `  WARNING over the ${SETTINGS.budgetMB} MB budget` : ''}`);
-  if (report.added.length) console.log(`New in guests.json (group "${SETTINGS.defaults.group}", order ${SETTINGS.defaults.order}): ${report.added.join(', ')}`);
+  if (report.added.length) console.log(`New in guests.json: ${report.added.join(', ')}`);
   if (report.gone.length) console.log(`WARNING renders gone, removed from guests.json: ${report.gone.join(', ')}`);
   if (report.orphans.length) console.log(`Old figs deleted: ${report.orphans.join(', ')}`);
   report.dupNames.forEach(([name, files]) => console.log(`WARNING duplicate display name "${name}": ${files.join(', ')}`));

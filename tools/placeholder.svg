@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1400" viewBox="0 0 400 700">
+  <!-- Placeholder minifig: olive silhouette with a cream "?", on the renders' flat #EDEDED grey so the image script cuts it like a real render. -->
+  <rect width="400" height="700" fill="#EDEDED"/>
+  <g fill="#6B6E43">
+    <rect x="172" y="34" width="56" height="24" rx="4"/>
+    <rect x="140" y="54" width="120" height="122" rx="26"/>
+    <rect x="176" y="172" width="48" height="22"/>
+    <path d="M120 192 H280 L312 410 H88 Z"/>
+        <path d="M50 364 h48 v20 a24 24 0 0 1 -48 0 Z"/>
+    <path d="M302 364 h48 v20 a24 24 0 0 1 -48 0 Z"/>
+    <rect x="84" y="408" width="232" height="44" rx="6"/>
+    <rect x="92" y="448" width="104" height="206" rx="6"/>
+    <rect x="204" y="448" width="104" height="206" rx="6"/>
+  </g>
+  <g fill="#5E6139">
+    <path d="M122 200 L84 216 L56 368 L92 376 L118 268 Z"/>
+    <path d="M278 200 L316 216 L344 368 L308 376 L282 268 Z"/>
+  </g>
+  <g fill="#4F5232">
+    <rect x="92" y="626" width="104" height="28" rx="6"/>
+    <rect x="204" y="626" width="104" height="28" rx="6"/>
+  </g>
+  <text x="200" y="352" text-anchor="middle" font-family="Georgia, 'DejaVu Serif', serif" font-weight="700" font-size="150" fill="#F7F4ED">?</text>
+</svg>
