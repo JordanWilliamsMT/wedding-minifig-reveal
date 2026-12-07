@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sample-1",
+    "file": "Sample 1.png",
+    "name": "Sample 1",
+    "group": "Sample family A",
+    "order": 1
+  },
+  {
+    "id": "sample-2",
+    "file": "Sample 2.png",
+    "name": "Sample 2",
+    "group": "Sample family A",
+    "order": 2
+  },
+  {
+    "id": "sample-3",
+    "file": "Sample 3.png",
+    "name": "Sample 3",
+    "group": "Sample family B",
+    "order": 3
+  },
+  {
+    "id": "sample-4",
+    "file": "Sample 4.png",
+    "name": "Sample 4",
+    "group": "Sample family B",
+    "order": 4
+  }
+]

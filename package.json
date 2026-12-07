@@ -1,0 +1,12 @@
+{
+  "name": "wedding-minifig-reveal",
+  "private": true,
+  "type": "module",
+  "description": "Offline iPad PWA: tap your blind bag, reveal your minifig. The app has no build step; sharp is only for tools/process-figs.mjs.",
+  "scripts": {
+    "figs": "node tools/process-figs.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

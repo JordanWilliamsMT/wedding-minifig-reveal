@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Olive blind bag with a question mark">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A7D4C"/>
+      <stop offset="0.45" stop-color="#565833"/>
+      <stop offset="0.55" stop-color="#8A8D58"/>
+      <stop offset="1" stop-color="#4B4D2C"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="crimp" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="6" height="10" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="#F7F4ED"/>
+  <rect x="136" y="86" width="240" height="340" rx="14" fill="url(#foil)"/>
+  <rect x="136" y="86" width="240" height="340" rx="14" fill="url(#sheen)"/>
+  <rect x="136" y="86" width="240" height="22" fill="url(#crimp)"/>
+  <rect x="136" y="410" width="240" height="16" fill="url(#crimp)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="30">
+    <path d="M214 214 C214 170 298 168 298 214 C298 248 256 250 256 290 L256 300" stroke="#6E1F3A" transform="translate(0 6)"/>
+    <path d="M214 214 C214 170 298 168 298 214 C298 248 256 250 256 290 L256 300" stroke="#F7F4ED"/>
+  </g>
+  <circle cx="256" cy="352" r="18" fill="#6E1F3A"/>
+  <circle cx="256" cy="346" r="18" fill="#F7F4ED"/>
+</svg>
