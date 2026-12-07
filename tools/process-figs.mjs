@@ -34,7 +34,7 @@ const ICONS = [
 
 // Files hashed into the service worker VERSION (with guests.json and every fig).
 const SHELL = ['index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'js/reveal.js', 'js/confetti.js',
-  'manifest.webmanifest', 'img/floral-left.webp', 'img/floral-left.png', 'img/floral-right.webp', 'img/floral-right.png', 'img/icon.svg'];
+  'js/attract.js', 'css/attract.css', 'img/demo-fig.svg', 'manifest.webmanifest', 'img/floral-left.webp', 'img/floral-left.png', 'img/floral-right.webp', 'img/floral-right.png', 'img/icon.svg'];
 
 /* ---------- guests.json ---------- */
 
