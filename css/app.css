@@ -69,7 +69,8 @@
   --mt-button-h: 64px;
   --mt-button-w: 220px;
   --mt-tick: 28px;
-  --mt-floral-w: clamp(120px, 17vw, 230px);
+  --mt-floral-h: min(82vh, 1000px); /* the invite's trailing clusters run most of the way down */
+  --mt-floral-w: calc(var(--mt-floral-h) * 0.237); /* image aspect 248 x 1047 */
   --mt-content-max: 1280px;
 
   /* Bag base size (concept 1) */
@@ -140,18 +141,18 @@ button {
   white-space: nowrap;
 }
 
-/* Floral corners, drawn from the invite's clusters */
+/* Floral corners: the invite's own flower artwork (img/floral-left|right) */
 .floral {
   position: fixed;
   top: 0;
-  width: var(--mt-floral-w);
-  height: auto;
+  height: var(--mt-floral-h);
+  width: auto;
   pointer-events: none;
   z-index: 0;
 }
 
 .floral--left { left: 0; }
-.floral--right { right: 0; transform: scaleX(-1); }
+.floral--right { right: 0; }
 
 /* Header: names with rules either side of the "&" */
 .masthead {
@@ -206,7 +207,7 @@ button {
   overflow-x: clip;
   overscroll-behavior: none;
   -webkit-overflow-scrolling: touch;
-  padding: 4px var(--mt-gutter) calc(var(--mt-gutter) + env(safe-area-inset-bottom));
+  padding: 4px max(var(--mt-gutter), calc(var(--mt-floral-w) * 0.85)) calc(var(--mt-gutter) + env(safe-area-inset-bottom)); /* clear the floral corners */
 }
 
 .guests__groups {
