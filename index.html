@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jordan &amp; Leigh · 11.12.26</title>
+  <meta name="theme-color" content="#F7F4ED">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fig reveal">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/prata-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <img class="floral floral--left" src="img/floral-corner.svg" alt="" draggable="false">
+  <img class="floral floral--right" src="img/floral-corner.svg" alt="" draggable="false">
+
+  <header class="masthead" id="masthead">
+    <h1 class="masthead__names" aria-label="Jordan &amp; Leigh · 11.12.26">
+      <span>Jordan</span>
+      <span class="masthead__and"><span class="rule" aria-hidden="true"></span>&amp;<span class="rule" aria-hidden="true"></span></span>
+      <span>Leigh</span>
+    </h1>
+    <p class="masthead__line"><span class="masthead__date">11.12.26</span> Find your bag. Tap to reveal your fig.</p>
+  </header>
+
+  <main class="guests" id="guests" aria-label="Guests">
+    <noscript><p class="guests__message">This app needs JavaScript turned on.</p></noscript>
+  </main>
+
+  <template id="group-template">
+    <section class="group">
+      <h2 class="group__title"></h2>
+      <div class="group__tiles"></div>
+    </section>
+  </template>
+
+  <template id="tile-template">
+    <button class="tile" type="button">
+      <span class="tile__bag" aria-hidden="true">
+        <span class="bag">
+          <span class="bag__half bag__half--bottom"></span>
+          <span class="bag__half bag__half--top"></span>
+          <span class="bag__tag">11 · 12 · 26</span>
+        </span>
+      </span>
+      <span class="tile__name"></span>
+      <span class="tile__state visually-hidden"></span>
+      <svg class="tile__tick" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <circle cx="14" cy="14" r="13" class="tick__disc"/>
+        <path d="M8 14.5l4 4 8-9" class="tick__mark"/>
+      </svg>
+    </button>
+  </template>
+
+  <section class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="reveal-name" hidden>
+    <div class="reveal__backdrop"></div>
+    <div class="reveal__stage" id="reveal-stage">
+      <picture class="reveal__fig">
+        <source type="image/webp" id="reveal-fig-webp">
+        <img id="reveal-fig" alt="" draggable="false">
+      </picture>
+      <div class="reveal__bag" id="reveal-bag" aria-hidden="true">
+        <div class="bag">
+          <div class="bag__half bag__half--bottom"></div>
+          <div class="bag__half bag__half--top"></div>
+          <div class="bag__tag">11 · 12 · 26</div>
+        </div>
+      </div>
+    </div>
+    <h2 class="reveal__name" id="reveal-name"></h2>
+    <button class="button reveal__back" id="reveal-back" type="button">Back</button>
+    <canvas class="reveal__confetti" id="confetti" aria-hidden="true" hidden></canvas>
+  </section>
+
+  <dialog class="settings" id="settings" aria-labelledby="settings-title">
+    <h2 class="settings__title" id="settings-title">Settings</h2>
+    <p class="settings__status" id="settings-status" role="status"></p>
+    <div class="settings__row">
+      <span id="confetti-label">Confetti</span>
+      <button class="switch" id="confetti-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="confetti-label">
+        <span class="switch__knob"></span>
+      </button>
+    </div>
+    <div class="settings__row settings__row--stack">
+      <button class="button button--quiet" id="reset-ask" type="button">Reset ticks</button>
+      <div class="settings__confirm" id="reset-confirm" hidden>
+        <p id="reset-question"></p>
+        <div class="settings__actions">
+          <button class="button button--danger" id="reset-yes" type="button">Reset ticks</button>
+          <button class="button button--quiet" id="reset-no" type="button">Keep ticks</button>
+        </div>
+      </div>
+      <p class="settings__note" id="reset-note" role="status"></p>
+    </div>
+    <form method="dialog" class="settings__close">
+      <button class="button" type="submit" autofocus>Done</button>
+    </form>
+  </dialog>
+</body>
+</html>

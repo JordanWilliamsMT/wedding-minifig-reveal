@@ -1,0 +1,574 @@
+/* Wedding fig reveal: the invite's look (cream, olive Playfair capitals, Prata names, burgundy and blush).
+   Every colour, face and size goes through the tokens below. Animations: transform and opacity only. */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Prata";
+  src: url("../fonts/prata-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* Invite palette */
+  --mt-cream: #F7F4ED;
+  --mt-paper: #FBF9F3;
+  --mt-olive: #6B6E43;
+  --mt-ink: #1D1B16;
+  --mt-burgundy: #6E1F3A;
+  --mt-blush: #E9C9C0;
+  --mt-rule: var(--mt-ink);
+  --mt-focus: var(--mt-burgundy);
+  --mt-scrim: rgba(29, 27, 22, 0.32);
+
+  /* Foil bag */
+  --mt-foil-1: #7A7D4C;
+  --mt-foil-2: #565833;
+  --mt-foil-3: #8A8D58;
+  --mt-foil-4: #4B4D2C;
+  --mt-sheen: rgba(255, 255, 255, 0.22);
+  --mt-sheen-soft: rgba(255, 255, 255, 0.08);
+  --mt-crimp: rgba(0, 0, 0, 0.2);
+  --mt-shadow: rgba(29, 27, 22, 0.2);
+  --mt-fig-shadow: rgba(0, 0, 0, 0.18);
+
+  /* Confetti (read by js/confetti.js) */
+  --mt-confetti-1: #6B6E43;
+  --mt-confetti-2: #6E1F3A;
+  --mt-confetti-3: #E9C9C0;
+  --mt-confetti-4: #C4577A;
+  --mt-confetti-5: #D8C9A3;
+
+  /* Type */
+  --mt-display: "Playfair Display", Georgia, serif;
+  --mt-body: "Prata", Georgia, serif;
+  --mt-text-s: 0.875rem;
+  --mt-text-m: 1rem;
+  --mt-text-l: 1.25rem;
+  --mt-names-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  --mt-group-size: 0.8125rem;
+  --mt-tile-name-size: 0.9375rem;
+  --mt-reveal-name-size: clamp(2rem, 5vh, 3.25rem);
+  --mt-question-size: 110px;
+  --mt-tag-size: 13px;
+
+  /* Space and shape */
+  --mt-gutter: clamp(16px, 3vw, 40px);
+  --mt-header-pad: 18px;
+  --mt-rule-w: clamp(40px, 8vw, 120px);
+  --mt-radius: 10px;
+  --mt-radius-button: 999px;
+  --mt-button-h: 64px;
+  --mt-button-w: 220px;
+  --mt-tick: 28px;
+  --mt-floral-w: clamp(120px, 17vw, 230px);
+  --mt-content-max: 1280px;
+
+  /* Bag base size (concept 1) */
+  --mt-bag-w: 200px;
+  --mt-bag-h: 270px;
+
+  /* Set by js/app.js from the guest count and viewport */
+  --mt-tile-w: 120px;
+  --mt-tile-bag-scale: 0.48;
+  --mt-tile-gap: 8px;
+  --mt-group-gap-x: 28px;
+  --mt-group-gap-y: 18px;
+
+  /* Motion */
+  --mt-press-scale: 0.94;
+  --mt-press-ms: 120ms;
+  --mt-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mt-fig-max-h: 60vh;
+}
+
+/* Base: a fixed app frame; only the guest grid scrolls. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--mt-cream);
+  color: var(--mt-ink);
+  font-family: var(--mt-body);
+  font-size: var(--mt-text-m);
+  line-height: 1.4;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+:focus-visible { outline: 3px solid var(--mt-focus); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Floral corners, drawn from the invite's clusters */
+.floral {
+  position: fixed;
+  top: 0;
+  width: var(--mt-floral-w);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floral--left { left: 0; }
+.floral--right { right: 0; transform: scaleX(-1); }
+
+/* Header: names with rules either side of the "&" */
+.masthead {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: calc(var(--mt-header-pad) + env(safe-area-inset-top)) calc(var(--mt-floral-w) * 0.6) var(--mt-header-pad);
+  text-align: center;
+}
+
+.masthead__names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 0;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-names-size);
+  line-height: 1.05;
+  color: var(--mt-olive);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.masthead__and { display: inline-flex; align-items: center; gap: 0.35em; }
+
+.rule {
+  display: block;
+  width: var(--mt-rule-w);
+  height: 1px;
+  background: var(--mt-rule);
+}
+
+.masthead__line { margin: 8px 0 0; font-size: var(--mt-text-m); }
+
+.masthead__date {
+  margin-right: 0.75em;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  color: var(--mt-olive);
+}
+
+/* Guest grid: family groups flow and wrap; tiles inside a group sit on a CSS grid. */
+.guests {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px var(--mt-gutter) calc(var(--mt-gutter) + env(safe-area-inset-bottom));
+}
+
+.guests__groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--mt-group-gap-y) var(--mt-group-gap-x);
+  max-width: var(--mt-content-max);
+  margin: 0 auto;
+}
+
+.guests__message { max-width: 32rem; margin: 10vh auto; text-align: center; }
+
+.group { margin: 0; min-width: 0; }
+
+.group__title {
+  margin: 0 0 6px;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-group-size);
+  line-height: 20px;
+  color: var(--mt-olive);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.group__tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--mt-cols, 1), var(--mt-tile-w));
+  gap: var(--mt-tile-gap);
+  justify-content: center;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 120px;
+  min-height: 150px;
+  width: var(--mt-tile-w);
+  padding: 6px 4px;
+  border: 0;
+  border-radius: var(--mt-radius);
+  background: transparent;
+  cursor: pointer;
+  transition: transform var(--mt-press-ms) var(--mt-ease-out);
+}
+
+.tile.is-pressed { transform: scale(var(--mt-press-scale)); }
+
+.tile__bag {
+  position: relative;
+  width: calc(var(--mt-bag-w) * var(--mt-tile-bag-scale));
+  height: calc(var(--mt-bag-h) * var(--mt-tile-bag-scale));
+  pointer-events: none;
+}
+
+.tile__bag .bag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(var(--mt-tile-bag-scale));
+  transform-origin: 0 0;
+}
+
+.tile.is-lifted .tile__bag { opacity: 0; }
+
+/* Resting shadow under the bag in the grid (the halves are clipped, so it lives here) */
+.tile__bag::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4% 0;
+  border-radius: var(--mt-radius);
+  box-shadow: 0 8px 18px var(--mt-shadow);
+}
+
+.tile.is-revealed .tile__bag::before { top: 24%; }
+
+.tile__name {
+  max-width: 100%;
+  font-size: var(--mt-tile-name-size);
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+.tile__tick {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - var(--mt-bag-w) * var(--mt-tile-bag-scale) / 2 - var(--mt-tick) / 3);
+  width: var(--mt-tick);
+  height: var(--mt-tick);
+  display: none;
+  pointer-events: none;
+}
+
+.tile.is-revealed .tile__tick { display: block; }
+.tick__disc { fill: var(--mt-olive); stroke: var(--mt-cream); stroke-width: 2; }
+.tick__mark { fill: none; stroke: var(--mt-cream); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tile.is-revealed .bag__half--top,
+.tile.is-revealed .bag__tag { opacity: 0; }
+
+/* The blind bag (concept 1, polished): olive foil, sheen, crimped top, cream "?" with a burgundy shadow.
+   The two halves share one background so the tear line is invisible until it tears. */
+.bag {
+  position: relative;
+  display: block;
+  width: var(--mt-bag-w);
+  height: var(--mt-bag-h);
+}
+
+.bag__half {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mt-radius);
+  background:
+    repeating-linear-gradient(90deg, var(--mt-crimp) 0 4px, transparent 4px 8px) bottom / 100% 12px no-repeat,
+    linear-gradient(112deg, transparent 28%, var(--mt-sheen) 40%, transparent 52%),
+    linear-gradient(135deg, var(--mt-foil-1), var(--mt-foil-2) 45%, var(--mt-foil-3) 55%, var(--mt-foil-4));
+  box-shadow: inset 0 0 0 6px var(--mt-sheen-soft);
+}
+
+/* Crimped top seal */
+.bag__half::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  border-radius: var(--mt-radius) var(--mt-radius) 0 0;
+  background: repeating-linear-gradient(90deg, var(--mt-crimp) 0 4px, transparent 4px 8px);
+}
+
+/* The "?" is on both halves, so it tears with the bag */
+.bag__half::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-question-size);
+  line-height: 1;
+  color: var(--mt-cream);
+  text-shadow: 0 3px 0 var(--mt-burgundy);
+}
+
+/* Sealed, the bottom half is the whole bag under the clipped top, so no seam shows; torn, it is clipped too. */
+.bag__half--top { clip-path: polygon(0 0, 100% 0, 100% 22%, 88% 25%, 74% 21%, 60% 26%, 46% 21%, 32% 26%, 18% 21%, 0 25%); }
+.is-torn .bag__half--bottom,
+.tile.is-revealed .bag__half--bottom { clip-path: polygon(0 25%, 18% 21%, 32% 26%, 46% 21%, 60% 26%, 74% 21%, 88% 25%, 100% 22%, 100% 100%, 0 100%); }
+
+.bag__tag {
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  width: 100%;
+  text-align: center;
+  font-family: var(--mt-body);
+  font-size: var(--mt-tag-size);
+  letter-spacing: 0.2em;
+  color: var(--mt-cream);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--mt-radius-button);
+  background: var(--mt-olive);
+  color: var(--mt-cream);
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-text-m);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--mt-press-ms) var(--mt-ease-out);
+}
+
+.button:active { transform: scale(var(--mt-press-scale)); }
+
+.button--quiet {
+  background: transparent;
+  color: var(--mt-olive);
+  box-shadow: inset 0 0 0 1px var(--mt-olive);
+}
+
+.button--danger { background: var(--mt-burgundy); }
+
+/* Reveal overlay: stage, nameplate, Back */
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--mt-gutter) + env(safe-area-inset-top)) var(--mt-gutter) calc(var(--mt-gutter) + env(safe-area-inset-bottom));
+}
+
+.reveal[hidden] { display: none; }
+
+.reveal__backdrop { position: absolute; inset: 0; background: var(--mt-cream); }
+
+.reveal__stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.reveal__bag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--mt-bag-w);
+  height: var(--mt-bag-h);
+  margin: calc(var(--mt-bag-h) / -2) 0 0 calc(var(--mt-bag-w) / -2);
+  pointer-events: none;
+}
+
+.reveal__fig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.reveal__fig img {
+  display: block;
+  height: min(var(--mt-fig-max-h), 100%);
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 10px 10px var(--mt-fig-shadow));
+  pointer-events: auto;
+}
+
+.reveal__name {
+  position: relative;
+  flex: none;
+  margin: 12px 0 16px;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-reveal-name-size);
+  line-height: 1.1;
+  color: var(--mt-olive);
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  min-width: 0;
+  opacity: 0;
+}
+
+.reveal__back {
+  position: relative;
+  flex: none;
+  opacity: 0; /* fades in when the reveal has finished */
+  min-width: var(--mt-button-w);
+  min-height: var(--mt-button-h);
+  font-size: var(--mt-text-l);
+}
+
+.reveal__confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 11;
+}
+
+.reveal__confetti[hidden] { display: none; }
+
+.is-animating { will-change: transform, opacity; }
+
+/* Hidden settings sheet */
+.settings {
+  width: min(92vw, 440px);
+  padding: 28px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--mt-paper);
+  color: var(--mt-ink);
+  box-shadow: 0 24px 60px var(--mt-shadow);
+}
+
+.settings::backdrop { background: var(--mt-scrim); }
+
+.settings__title {
+  margin: 0 0 8px;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-text-l);
+  color: var(--mt-olive);
+  text-transform: uppercase;
+}
+
+.settings__status { margin: 0 0 20px; }
+
+.settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.settings__row--stack { flex-direction: column; align-items: stretch; }
+
+.settings__confirm p { margin: 0 0 12px; }
+.settings__confirm[hidden] { display: none; }
+
+.settings__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.settings__note { margin: 0; min-height: 1.4em; font-size: var(--mt-text-s); }
+
+.settings__close { display: flex; justify-content: flex-end; margin: 0; }
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mt-radius-button);
+  background: var(--mt-blush);
+  cursor: pointer;
+}
+
+.switch[aria-checked="true"] { background: var(--mt-olive); }
+
+.switch__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mt-paper);
+  transition: transform var(--mt-press-ms) var(--mt-ease-out);
+}
+
+.switch[aria-checked="true"] .switch__knob { transform: translateX(28px); }
+
+/* Reduced motion: no press squish or slides; the reveal itself switches to fades in js/reveal.js. */
+@media (prefers-reduced-motion: reduce) {
+  .tile, .button, .switch__knob { transition: none; }
+  .tile.is-pressed, .button:active { transform: none; }
+}
