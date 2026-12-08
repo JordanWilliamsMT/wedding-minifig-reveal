@@ -28,9 +28,9 @@
     "order": 1
   },
   {
-    "id": "bryony",
-    "file": "Bryony.png",
-    "name": "Bryony",
+    "id": "bryn",
+    "file": "Bryn.png",
+    "name": "Bryn",
     "group": "",
     "order": 1
   },
@@ -80,13 +80,6 @@
     "id": "dan-stoodley",
     "file": "Dan Stoodley.png",
     "name": "Dan Stoodley",
-    "group": "",
-    "order": 1
-  },
-  {
-    "id": "dj",
-    "file": "DJ.png",
-    "name": "DJ",
     "group": "",
     "order": 1
   },
@@ -168,23 +161,9 @@
     "order": 1
   },
   {
-    "id": "jordan",
-    "file": "Jordan.png",
-    "name": "Jordan",
-    "group": "",
-    "order": 1
-  },
-  {
     "id": "jude",
     "file": "Jude.png",
     "name": "Jude",
-    "group": "",
-    "order": 1
-  },
-  {
-    "id": "leigh",
-    "file": "Leigh.png",
-    "name": "Leigh",
     "group": "",
     "order": 1
   },
@@ -220,13 +199,6 @@
     "id": "paul",
     "file": "Paul.png",
     "name": "Paul",
-    "group": "",
-    "order": 1
-  },
-  {
-    "id": "quinn",
-    "file": "Quinn.png",
-    "name": "Quinn",
     "group": "",
     "order": 1
   },
