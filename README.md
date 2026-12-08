@@ -18,7 +18,7 @@ What is in the folder:
 | `fonts/` | Playfair Display and Prata, self-hosted (licence in `fonts/OFL.txt`) |
 | `img/` | The floral corners and the app icon artwork |
 
-Every guest is in `renders/` now, shown in one alphabetical grid. Most still use the placeholder fig (an olive silhouette with a "?", from `tools/placeholder-render.png`). To swap one for the real render, save the render over that guest's file (same name, e.g. `renders/Matt.png`) and run the script.
+Every guest is in `renders/` with their real fig, shown in one alphabetical grid sized to fit a landscape iPad without scrolling. To swap a fig, save the new render over that guest's file (same name, e.g. `renders/Matt.png`) and run the script.
 
 ## Add or rename a guest
 - **Add:** export the render as a PNG named with the guest's name, for example `Matt.png` or `Dan Stoodley.png`, on the flat light grey background (#EDEDED), and put it in `renders/`. Then run the image script. The guest slots into the grid alphabetically. No render yet? Copy `tools/placeholder-render.png` to `renders/<Name>.png`.
@@ -73,10 +73,13 @@ Landscape is the main layout; portrait works too.
 Press and hold the header for 3 seconds (a shorter press does nothing):
 - **Status line:** how many figs are saved for offline use.
 - **Confetti:** on or off (on by default). The iPad remembers the choice.
-- **Reset ticks:** asks first, then turns every opened bag back to sealed (before the reception, after testing).
+- **Reset all bags:** opens the reset box below.
+
+## Reset all bags
+The small **Reset** in the bottom-right corner (or **Reset all bags** in settings) turns every opened bag back to sealed, for example after testing and before the reception. It asks for the code **1907**, so a guest can't reset it by accident; a wrong code does nothing. Change the code with `RESET_CODE` in `js/config.js`.
 
 ## Idle screen
-After 30 seconds with no touch on the home screen, the grid dims and a big bag plays a small demo reveal beside the three steps of the game. Any tap or key press ends it and returns to the grid without opening a bag. It never starts during a reveal or with the settings open. Change the wait with `IDLE_MS` in `js/config.js`. To test quickly, add `?idle=3000` to the address (3 seconds; for testing only).
+After 30 seconds with no touch on the home screen, the grid dims and a big bag plays a small demo reveal beside the three steps of the game. Any tap or key press ends it and returns to the grid without opening a bag. It never starts during a reveal or with the settings or reset box open. Change the wait with `IDLE_MS` in `js/config.js`. To test quickly, add `?idle=3000` to the address (3 seconds; for testing only).
 
 ## Updating after a change
 After any change (new renders, `guests.json` edits, or code changes):

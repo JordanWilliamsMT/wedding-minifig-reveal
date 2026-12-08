@@ -18,9 +18,9 @@ export const IDLE_MS = 30000;
 
 // Grid: tile width is fitted to the guest count and viewport between these.
 export const GRID = {
-  tileMinW: 120,
+  tileMinW: 84,
   tileMaxW: 176,
-  tileMinH: 150,
+  tileMinH: 120,
   tileStep: 4,
   bagShare: 0.8, // bag width as a share of the tile width
   nameLineH: 22, // one line of the name under the bag
@@ -113,6 +113,9 @@ export const CONFETTI = {
   colourVars: ['--mt-confetti-1', '--mt-confetti-2', '--mt-confetti-3', '--mt-confetti-4', '--mt-confetti-5'],
 };
 
+// Code staff type to reset every tick (keeps guests from resetting by accident).
+export const RESET_CODE = '1907';
+
 export const COPY = {
   statusAll: (n) => `All ${n} figs ready offline`,
   statusSome: (ready, total) => `${ready} of ${total} figs ready offline`,
@@ -120,7 +123,8 @@ export const COPY = {
   statusNoCache: 'Offline storage is not available in this browser',
   resetAsk: (n) => (n === 1 ? 'Clear 1 tick? That bag goes back to sealed.' : `Clear all ${n} ticks? Every bag goes back to sealed.`),
   resetNone: 'No ticks to clear yet.',
-  resetDone: 'Ticks cleared.',
+  resetDone: 'All bags are sealed again.',
+  resetWrong: 'Wrong code. Try again.',
   figAlt: (name) => `${name}'s minifig`,
   revealedSuffix: 'revealed',
   attract: {

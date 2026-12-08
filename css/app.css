@@ -69,7 +69,7 @@
   --mt-button-h: 64px;
   --mt-button-w: 220px;
   --mt-tick: 28px;
-  --mt-floral-h: min(82vh, 1000px); /* the invite's trailing clusters run most of the way down */
+  --mt-floral-h: min(82vh, 1000px, 58vw); /* the invite's trailing clusters run most of the way down */
   --mt-floral-w: calc(var(--mt-floral-h) * 0.237); /* image aspect 248 x 1047 */
   --mt-content-max: 1280px;
 
@@ -251,8 +251,8 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-width: 120px;
-  min-height: 150px;
+  min-width: 84px;
+  min-height: 120px;
   width: var(--mt-tile-w);
   padding: 6px 4px;
   border: 0;
@@ -534,9 +534,6 @@ button {
 
 .settings__row--stack { flex-direction: column; align-items: stretch; }
 
-.settings__confirm p { margin: 0 0 12px; }
-.settings__confirm[hidden] { display: none; }
-
 .settings__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .settings__note { margin: 0; min-height: 1.4em; font-size: var(--mt-text-s); }
@@ -569,6 +566,50 @@ button {
 }
 
 .switch[aria-checked="true"] .switch__knob { transform: translateX(28px); }
+
+/* Reset: a quiet corner button and a code box */
+.corner-reset {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 3;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--mt-olive);
+  opacity: 0.55;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: var(--mt-text-s);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.reset { margin: 0; }
+.reset__question { margin: 0 0 16px; }
+.reset__label { display: block; margin-bottom: 8px; font-size: var(--mt-text-s); }
+
+.reset__code {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--mt-olive);
+  border-radius: 10px;
+  background: var(--mt-cream);
+  color: var(--mt-ink);
+  font: 700 28px/1 var(--mt-display);
+  letter-spacing: 0.4em;
+  text-align: center;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.reset__code:focus-visible { outline: 3px solid var(--mt-blush); outline-offset: 2px; }
 
 /* Reduced motion: no press squish or slides; the reveal itself switches to fades in js/reveal.js. */
 @media (prefers-reduced-motion: reduce) {
