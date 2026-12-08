@@ -1,6 +1,6 @@
 // Offline shell: precache everything on install, serve cache-first, drop old caches on activate.
 // VERSION is stamped by tools/process-figs.mjs (a hash of the app files, guests.json and every fig).
-const VERSION = 'a8d9ea44fc1a';
+const VERSION = '08069fc2f5fb';
 const CACHE = `fig-reveal-${VERSION}`;
 
 // App shell, fonts and icons; every fig in guests.json is added at install.
