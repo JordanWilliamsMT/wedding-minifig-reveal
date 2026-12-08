@@ -17,6 +17,7 @@
   <link rel="preload" href="fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/prata-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/attract.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -79,6 +80,25 @@
     <h2 class="reveal__name" id="reveal-name"></h2>
     <button class="button reveal__back" id="reveal-back" type="button">Back</button>
     <canvas class="reveal__confetti" id="confetti" aria-hidden="true" hidden></canvas>
+  </section>
+
+  <section class="attract" id="attract" role="dialog" aria-modal="true" aria-labelledby="attract-title" hidden>
+    <div class="attract__backdrop"></div>
+    <div class="attract__stage">
+      <img class="attract__fig" src="img/demo-fig.svg" alt="" draggable="false">
+      <div class="attract__bag" aria-hidden="true">
+        <div class="bag">
+          <div class="bag__half bag__half--bottom"></div>
+          <div class="bag__half bag__half--top"></div>
+          <div class="bag__tag">11 · 12 · 26</div>
+        </div>
+      </div>
+    </div>
+    <div class="attract__steps">
+      <h2 class="attract__title" id="attract-title"></h2>
+      <ol class="attract__list"></ol>
+      <p class="attract__tap"></p>
+    </div>
   </section>
 
   <dialog class="settings" id="settings" aria-labelledby="settings-title">

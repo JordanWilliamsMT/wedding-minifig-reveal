@@ -1,0 +1,120 @@
+/* Idle attract screen: dims the grid, a demo bag tears open beside the instructions.
+   Opacity and transform only. The bag itself is the shared .bag component in app.css. */
+:root {
+  --mt-attract-scrim: rgba(247, 244, 237, 0.92); /* cream over the grid */
+  --mt-attract-step-size: clamp(22px, 2.6vw, 32px);
+  --mt-attract-line-max: 26em;
+  --mt-attract-stage-share: 45%; /* landscape: stage width; portrait: 50% of the height */
+  --mt-attract-portrait-share: 50%;
+  --mt-attract-tap-scale: 0.8;
+  --mt-attract-tap-colour: rgba(107, 110, 67, 0.7); /* olive at 0.7 */
+  --mt-attract-step-gap: 0.7em;
+  --mt-attract-num-w: 1.8em;
+  /* Set by js/attract.js from the viewport */
+  --mt-attract-scale: 0.54;
+  --mt-attract-fig-h: 400px;
+}
+
+.attract {
+  position: fixed;
+  inset: 0;
+  z-index: 9; /* above the grid, below the reveal and the settings sheet */
+  display: flex;
+  align-items: center;
+  padding: calc(var(--mt-gutter) + env(safe-area-inset-top)) var(--mt-gutter) calc(var(--mt-gutter) + env(safe-area-inset-bottom));
+}
+
+.attract[hidden] { display: none; }
+
+.attract__backdrop { position: absolute; inset: 0; background: var(--mt-attract-scrim); }
+
+.attract__stage {
+  position: relative;
+  flex: none;
+  width: var(--mt-attract-stage-share);
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Scaled from the 200 x 270 base; the entry animation uses transform, so the scale is the separate property. */
+.attract__bag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--mt-bag-w);
+  height: var(--mt-bag-h);
+  margin: calc(var(--mt-bag-h) / -2) 0 0 calc(var(--mt-bag-w) / -2);
+  scale: var(--mt-attract-scale);
+}
+
+.attract__fig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(var(--mt-attract-fig-h), 100%);
+  width: auto;
+  max-width: 100%;
+  translate: -50% -50%;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 10px 10px var(--mt-fig-shadow));
+}
+
+.attract__steps {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: var(--mt-gutter);
+  font-size: var(--mt-attract-step-size);
+}
+
+.attract__title {
+  margin: 0 0 0.6em;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  font-size: 0.8em;
+  color: var(--mt-olive);
+  text-transform: uppercase;
+}
+
+.attract__list {
+  max-width: var(--mt-attract-line-max);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.attract__list li {
+  position: relative;
+  margin: 0 0 var(--mt-attract-step-gap);
+  padding-left: var(--mt-attract-num-w);
+  font-family: var(--mt-body);
+  font-weight: 400;
+  line-height: 1.35;
+  text-transform: none;
+  counter-increment: step;
+}
+
+.attract__list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mt-display);
+  font-weight: 700;
+  color: var(--mt-olive);
+}
+
+.attract__tap {
+  margin: 1.2em 0 0;
+  font-size: calc(1em * var(--mt-attract-tap-scale));
+  color: var(--mt-attract-tap-colour);
+}
+
+/* Portrait: stage on top, steps below */
+@media (orientation: portrait) {
+  .attract { flex-direction: column; }
+  .attract__stage { width: 100%; height: var(--mt-attract-portrait-share); }
+  .attract__steps { flex: 1 1 auto; width: 100%; padding-left: 0; align-self: center; max-width: var(--mt-attract-line-max); }
+}

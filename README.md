@@ -75,6 +75,9 @@ Press and hold the header for 3 seconds (a shorter press does nothing):
 - **Confetti:** on or off (on by default). The iPad remembers the choice.
 - **Reset ticks:** asks first, then turns every opened bag back to sealed (before the reception, after testing).
 
+## Idle screen
+After 30 seconds with no touch on the home screen, the grid dims and a big bag plays a small demo reveal beside the three steps of the game. Any tap or key press ends it and returns to the grid without opening a bag. It never starts during a reveal or with the settings open. Change the wait with `IDLE_MS` in `js/config.js`. To test quickly, add `?idle=3000` to the address (3 seconds; for testing only).
+
 ## Updating after a change
 After any change (new renders, `guests.json` edits, or code changes):
 1. Run `node tools/process-figs.mjs` again. It stamps a new version into `sw.js`, which is how the installed app knows there is something new.

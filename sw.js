@@ -1,6 +1,6 @@
 // Offline shell: precache everything on install, serve cache-first, drop old caches on activate.
 // VERSION is stamped by tools/process-figs.mjs (a hash of the app files, guests.json and every fig).
-const VERSION = '4f35702be6a3';
+const VERSION = 'a8d9ea44fc1a';
 const CACHE = `fig-reveal-${VERSION}`;
 
 // App shell, fonts and icons; every fig in guests.json is added at install.
@@ -12,6 +12,9 @@ const SHELL = [
   'js/config.js',
   'js/reveal.js',
   'js/confetti.js',
+  'js/attract.js',
+  'css/attract.css',
+  'img/demo-fig.svg',
   'manifest.webmanifest',
   'guests.json',
   'fonts/playfair-display-700.woff2',

@@ -13,6 +13,9 @@ export const SW_URL = 'sw.js';
 // Hidden settings: hold the header this long.
 export const LONG_PRESS_MS = 3000;
 
+// Idle attract screen: start after this long with no touch (ms). `?idle=3000` in the URL overrides it for testing.
+export const IDLE_MS = 30000;
+
 // Grid: tile width is fitted to the guest count and viewport between these.
 export const GRID = {
   tileMinW: 120,
@@ -72,6 +75,29 @@ export const MOTION = {
   nameFrom: 'translateY(12px)',
 };
 
+// Idle attract loop (ms); the bag, tear and pop reuse T, EASE and MOTION above.
+export const ATTRACT = {
+  backdropIn: 600,
+  bagIn: 500,
+  bagInDelay: 200,
+  bagFrom: 'scale(0.9)',
+  textIn: 400,
+  textStart: 300,
+  textStep: 150,
+  tapLineAt: 900,
+  holdSealed: 1200,
+  holdFig: 3000,
+  figOut: 400,
+  bagBack: 500,
+  exitFade: 300,
+  tapGuard: 100, // after the pointer lifts, before the grid is tappable again
+  reducedFade: 600,
+  reducedHold: 2500,
+  bagVhLandscape: 0.4,
+  bagVhPortrait: 0.3,
+  figMaxBags: 1.4, // fig height up to this many bag heights
+};
+
 export const CONFETTI = {
   pieces: 110,
   frames: 150,
@@ -97,5 +123,14 @@ export const COPY = {
   resetDone: 'Ticks cleared.',
   figAlt: (name) => `${name}'s minifig`,
   revealedSuffix: 'revealed',
+  attract: {
+    title: 'How to play',
+    steps: [
+      'Build the minifig you think we picked for you: head, hair, torso and legs.',
+      'Place it on the plate with your name on.',
+      'Then find your bag here and tap to reveal it. How close were you?',
+    ],
+    tap: 'Tap anywhere to start',
+  },
   loadError: 'The guest list could not be loaded. Open the app once with a connection.',
 };

@@ -1,6 +1,7 @@
 // Home screen: guest grid (from guests.json), ticks in localStorage, hidden settings, service worker.
 import { STORAGE, GUESTS_URL, FIG_DIR, SW_URL, LONG_PRESS_MS, GRID, BAG, COPY } from './config.js';
 import { createReveal } from './reveal.js';
+import { startAttract } from './attract.js';
 
 const $ = (selector) => document.querySelector(selector);
 const tilesById = new Map();
@@ -307,6 +308,7 @@ async function start() {
     },
   });
   bindTiles(reveal);
+  startAttract($('#attract'), { reveal, settings: $('#settings'), background: [$('#masthead'), $('#guests')] });
 }
 
 start();
