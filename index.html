@@ -37,6 +37,8 @@
     <noscript><p class="guests__message">This app needs JavaScript turned on.</p></noscript>
   </main>
 
+  <button class="corner-reset" id="reset-open" type="button">Reset</button>
+
   <template id="group-template">
     <section class="group">
       <h2 class="group__title"></h2>
@@ -111,18 +113,24 @@
       </button>
     </div>
     <div class="settings__row settings__row--stack">
-      <button class="button button--quiet" id="reset-ask" type="button">Reset ticks</button>
-      <div class="settings__confirm" id="reset-confirm" hidden>
-        <p id="reset-question"></p>
-        <div class="settings__actions">
-          <button class="button button--danger" id="reset-yes" type="button">Reset ticks</button>
-          <button class="button button--quiet" id="reset-no" type="button">Keep ticks</button>
-        </div>
-      </div>
-      <p class="settings__note" id="reset-note" role="status"></p>
+      <button class="button button--quiet" id="reset-from-settings" type="button">Reset all bags</button>
     </div>
     <form method="dialog" class="settings__close">
       <button class="button" type="submit" autofocus>Done</button>
+    </form>
+  </dialog>
+
+  <dialog class="settings" id="reset-dialog" aria-labelledby="reset-title">
+    <form class="reset" id="reset-form" novalidate>
+      <h2 class="settings__title" id="reset-title">Reset all bags</h2>
+      <p class="reset__question" id="reset-question"></p>
+      <label class="reset__label" for="reset-code">Enter the code</label>
+      <input class="reset__code" id="reset-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <p class="settings__note" id="reset-note" role="status"></p>
+      <div class="settings__actions">
+        <button class="button button--danger" type="submit">Reset</button>
+        <button class="button button--quiet" id="reset-cancel" type="button">Cancel</button>
+      </div>
     </form>
   </dialog>
 </body>

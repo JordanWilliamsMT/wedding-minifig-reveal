@@ -1,5 +1,5 @@
 // Home screen: guest grid (from guests.json), ticks in localStorage, hidden settings, service worker.
-import { STORAGE, GUESTS_URL, FIG_DIR, SW_URL, LONG_PRESS_MS, GRID, BAG, COPY } from './config.js';
+import { STORAGE, GUESTS_URL, FIG_DIR, SW_URL, LONG_PRESS_MS, GRID, BAG, COPY, RESET_CODE } from './config.js';
 import { createReveal } from './reveal.js';
 import { startAttract } from './attract.js';
 
@@ -122,7 +122,15 @@ function fitGrid(groups) {
 
   let tileW = GRID.tileMaxW;
   while (tileW > GRID.tileMinW && layoutHeight(groups, tileW, availW) > availH) tileW -= GRID.tileStep;
+  applyTileW(groups, wrap, tileW, availW);
+  // The estimate assumes one-line names; long ones ("Dan Stoodley") can wrap at small sizes, so measure and step down.
+  while (tileW > GRID.tileMinW && scroller.scrollHeight > scroller.clientHeight + 1) {
+    tileW -= GRID.tileStep;
+    applyTileW(groups, wrap, tileW, availW);
+  }
+}
 
+function applyTileW(groups, wrap, tileW, availW) {
   const root = document.documentElement.style;
   root.setProperty('--mt-tile-w', `${tileW}px`);
   root.setProperty('--mt-tile-bag-scale', String((tileW * GRID.bagShare) / BAG.w));
@@ -186,17 +194,10 @@ function showConfetti(on) {
   $('#confetti-toggle').setAttribute('aria-checked', String(on));
 }
 
-function hideResetConfirm() {
-  $('#reset-confirm').hidden = true;
-  $('#reset-ask').hidden = false;
-}
-
 function openSettings() {
   const dialog = $('#settings');
   if (dialog.open || document.querySelector('.reveal:not([hidden])')) return;
   showConfetti(isConfettiOn());
-  hideResetConfirm();
-  $('#reset-note').textContent = '';
   dialog.showModal();
   refreshStatus();
 }
@@ -207,27 +208,46 @@ function bindSettings() {
     saveConfetti(on);
     showConfetti(on);
   });
-  $('#reset-ask').addEventListener('click', () => {
-    if (revealed.size === 0) {
-      $('#reset-note').textContent = COPY.resetNone;
+  $('#reset-from-settings').addEventListener('click', openReset);
+}
+
+/* ---------- reset all ticks (behind RESET_CODE) ---------- */
+
+let resetTimer = 0;
+
+function openReset() {
+  const dialog = $('#reset-dialog');
+  if (dialog.open || document.querySelector('.reveal:not([hidden])')) return;
+  if ($('#settings').open) $('#settings').close();
+  clearTimeout(resetTimer);
+  $('#reset-question').textContent = revealed.size ? COPY.resetAsk(revealed.size) : COPY.resetNone;
+  $('#reset-code').value = '';
+  $('#reset-note').textContent = '';
+  dialog.showModal();
+  $('#reset-code').focus();
+}
+
+function bindReset() {
+  const dialog = $('#reset-dialog');
+  const code = $('#reset-code');
+  $('#reset-open').addEventListener('click', openReset);
+  $('#reset-cancel').addEventListener('click', () => dialog.close());
+  $('#reset-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (code.value !== RESET_CODE) {
+      $('#reset-note').textContent = COPY.resetWrong;
+      code.value = '';
+      code.focus();
       return;
     }
-    $('#reset-question').textContent = COPY.resetAsk(revealed.size);
-    $('#reset-ask').hidden = true;
-    $('#reset-confirm').hidden = false;
-    $('#reset-no').focus();
-  });
-  $('#reset-no').addEventListener('click', () => {
-    hideResetConfirm();
-    $('#reset-ask').focus();
-  });
-  $('#reset-yes').addEventListener('click', () => {
     revealed.clear();
     saveRevealed(revealed);
     guests.forEach((guest) => setTileState(tilesById.get(guest.id), guest));
-    hideResetConfirm();
+    code.value = '';
+    code.blur();
+    $('#reset-question').textContent = '';
     $('#reset-note').textContent = COPY.resetDone;
-    $('#reset-ask').focus();
+    resetTimer = setTimeout(() => dialog.close(), 1200);
   });
 }
 
@@ -246,7 +266,8 @@ function bindLongPress() {
 /* ---------- touch: no zoom, callouts or selection ---------- */
 
 function lockTouch() {
-  const stop = (event) => event.preventDefault();
+  // The reset code box still needs typing, selection and its caret.
+  const stop = (event) => { if (!event.target.closest?.('input')) event.preventDefault(); };
   ['gesturestart', 'gesturechange', 'contextmenu', 'selectstart', 'dragstart'].forEach((type) => {
     document.addEventListener(type, stop);
   });
@@ -281,6 +302,7 @@ async function start() {
   lockTouch();
   registerWorker();
   bindSettings();
+  bindReset();
   bindLongPress();
   try {
     guests = await loadGuests();
@@ -300,7 +322,7 @@ async function start() {
 
   const reveal = createReveal($('#reveal'), {
     isConfettiOn,
-    background: [$('#masthead'), $('#guests')],
+    background: [$('#masthead'), $('#guests'), $('#reset-open')],
     onRevealed: (guest, tile) => {
       revealed.add(guest.id);
       saveRevealed(revealed);
@@ -308,7 +330,8 @@ async function start() {
     },
   });
   bindTiles(reveal);
-  startAttract($('#attract'), { reveal, settings: $('#settings'), background: [$('#masthead'), $('#guests')] });
+  const dialogs = { get open() { return $('#settings').open || $('#reset-dialog').open; } };
+  startAttract($('#attract'), { reveal, settings: dialogs, background: [$('#masthead'), $('#guests'), $('#reset-open')] });
 }
 
 start();
