@@ -87,6 +87,7 @@ export function createPlayer(onChange) {
     const { el } = deck;
     const start = index === 0 ? category.start : 0;
     const token = ++deck.token;
+    clearTimeout(deck.timer); // a pending fade-out release must not pause the new track
     deck.active = true;
     deck.leaving = false;
     deck.lastUsed = performance.now();
@@ -115,6 +116,7 @@ export function createPlayer(onChange) {
     if (deck.active && deck.gain.gain.value > 0) {
       // Busy deck: ramp it down briefly, then reuse it.
       ramp(deck, 0, FADE.steal);
+      clearTimeout(deck.timer);
       deck.token += 1;
       setTimeout(() => begin(deck, category, index, ms, outgoing), FADE.steal);
     } else {
