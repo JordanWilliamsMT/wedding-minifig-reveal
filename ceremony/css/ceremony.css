@@ -109,7 +109,6 @@ main { flex: 1; display: flex; }
 .cue__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .cue__label { font: 700 20px/1.15 var(--font-head); text-transform: uppercase; letter-spacing: 0.04em; }
 .cue__line, .cue__note { font-size: 15px; line-height: 1.3; color: var(--ink); opacity: 0.75; }
-.cue__note[hidden] { display: none; }
 .cue__stop { display: none; font-size: 13px; }
 
 .cue__bar {
@@ -126,7 +125,7 @@ main { flex: 1; display: flex; }
 
 /* Playing: olive fill, burgundy edge, progress along the bottom. */
 .cue.is-playing { background: var(--olive); color: var(--cream); }
-.cue.is-playing .cue__line { color: var(--cream); opacity: 1; }
+.cue.is-playing .cue__line, .cue.is-playing .cue__note { color: var(--cream); opacity: 1; }
 .cue.is-playing .cue__stop { display: block; }
 .cue.is-playing .cue__bar { visibility: visible; }
 .cue.is-playing::before {

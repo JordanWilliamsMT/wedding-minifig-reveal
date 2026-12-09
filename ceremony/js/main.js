@@ -54,7 +54,6 @@ function render(state) {
     button.setAttribute('aria-pressed', String(isPlaying));
     button.disabled = !player.isReady(category.id);
     button.querySelector('.cue__line').textContent = lineFor(category, state);
-    button.querySelector('.cue__note').hidden = isPlaying || state.fading === category.id;
     if (!isPlaying) button.style.removeProperty('--progress');
   });
   resumeLine.hidden = !state.needsResume;
