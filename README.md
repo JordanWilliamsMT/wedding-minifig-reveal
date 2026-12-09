@@ -81,6 +81,9 @@ The small **Reset** in the bottom-right corner (or **Reset all bags** in setting
 ## Idle screen
 After 30 seconds with no touch on the home screen, the grid dims and a big bag plays a small demo reveal beside the three steps of the game. Any tap or key press ends it and returns to the grid without opening a bag. It never starts during a reveal or with the settings or reset box open. Change the wait with `IDLE_MS` in `js/config.js`. To test quickly, add `?idle=3000` to the address (3 seconds; for testing only).
 
+## Ceremony music
+A separate music page for the ceremony lives in `ceremony/`: see [ceremony/README.md](ceremony/README.md).
+
 ## Updating after a change
 After any change (new renders, `guests.json` edits, or code changes):
 1. Run `node tools/process-figs.mjs` again. It stamps a new version into `sw.js`, which is how the installed app knows there is something new.

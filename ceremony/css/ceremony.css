@@ -1,0 +1,148 @@
+/* Ceremony music: the reveal app's invite palette and fonts, phone first. */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../../fonts/playfair-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "Prata";
+  src: url("../../fonts/prata-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  --cream: #F7F4ED;
+  --olive: #6B6E43;
+  --ink: #1D1B16;
+  --burgundy: #6E1F3A;
+  --blush: #E9C9C0;
+  --font-head: "Playfair Display", Georgia, serif;
+  --font-body: "Prata", Georgia, serif;
+  --gap: 10px;
+  --margin: 16px;
+  --radius: 14px;
+  --cue-min: 96px;
+  --disc: 36px;
+  --border: 2px;
+  --bar-edge: 6px;
+  --bar-progress: 4px;
+  --ease: 200ms;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--cream); }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.head { padding: 10px var(--margin) 6px; text-align: center; }
+.head h1 {
+  margin: 0;
+  font: 700 20px/1.2 var(--font-head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.head p { margin: 2px 0 0; font-size: 14px; opacity: 0.7; }
+
+main { flex: 1; display: flex; }
+.cues {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 var(--margin);
+  list-style: none;
+}
+.cues li { flex: 1 1 var(--cue-min); display: flex; }
+
+.cue {
+  position: relative;
+  flex: 1;
+  min-height: var(--cue-min);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  color: var(--olive);
+  background: var(--cream);
+  border: var(--border) solid var(--olive);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.cue:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 2px; }
+.cue:disabled { opacity: 0.4; cursor: default; }
+
+.cue__no {
+  flex: none;
+  width: var(--disc);
+  height: var(--disc);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--olive);
+  font: 700 18px/1 var(--font-head);
+}
+.cue__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cue__label { font: 700 20px/1.15 var(--font-head); text-transform: uppercase; letter-spacing: 0.04em; }
+.cue__line { font-size: 15px; line-height: 1.3; color: var(--ink); opacity: 0.75; }
+.cue__stop { display: none; font-size: 13px; }
+
+.cue__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bar-progress);
+  background: var(--blush);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  visibility: hidden;
+}
+
+/* Playing: olive fill, burgundy edge, progress along the bottom. */
+.cue.is-playing { background: var(--olive); color: var(--cream); }
+.cue.is-playing .cue__line { color: var(--cream); opacity: 1; }
+.cue.is-playing .cue__stop { display: block; }
+.cue.is-playing .cue__bar { visibility: visible; }
+.cue.is-playing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--bar-edge);
+  background: var(--burgundy);
+}
+.cue.is-fading { border-color: var(--olive); }
+
+.foot { padding: 8px var(--margin) 10px; text-align: center; font-size: 14px; min-height: 40px; }
+.foot p { margin: 0; }
+.resume { margin-bottom: 4px; padding: 6px 10px; background: var(--burgundy); color: var(--cream); border-radius: var(--radius); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cue { transition: none; }
+}
