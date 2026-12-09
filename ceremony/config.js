@@ -2,7 +2,7 @@
 // Per track: gainDb = level trim (dB), end = seconds where the song really ends (default: the file's length).
 // Read by the page and by sw.js (importScripts). Bump VERSION after any shell change.
 self.CEREMONY = {
-  VERSION: '3',
+  VERSION: '4',
   AUDIO_CACHE: 'ceremony-audio-v1',
   MUSIC_DIR: 'music/',
   // Fade lengths and guards, in milliseconds.

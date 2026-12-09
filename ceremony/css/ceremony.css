@@ -25,6 +25,9 @@
   --radius: 14px;
   --cue-min: 96px;
   --disc: 36px;
+  --lit-pad: 6px; /* lit cue: tighter so the longest title still fits a 375x667 screen */
+  --lit-gap: 2px;
+  --lit-line: 1.2;
   --border: 2px;
   --bar-edge: 6px;
   --bar-progress: 4px;
@@ -126,6 +129,9 @@ main { flex: 1; display: flex; }
 /* Playing: olive fill, burgundy edge, progress along the bottom. */
 .cue.is-playing { background: var(--olive); color: var(--cream); }
 .cue.is-playing .cue__line, .cue.is-playing .cue__note { color: var(--cream); opacity: 1; }
+.cue.is-playing { padding-block: var(--lit-pad); }
+.cue.is-playing .cue__body { gap: var(--lit-gap); }
+.cue.is-playing .cue__line { line-height: var(--lit-line); }
 .cue.is-playing .cue__stop { display: block; }
 .cue.is-playing .cue__bar { visibility: visible; }
 .cue.is-playing::before {
