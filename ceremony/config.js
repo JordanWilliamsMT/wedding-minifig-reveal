@@ -22,7 +22,7 @@ self.CEREMONY = {
       { file: '1-seated-3-spring-1.mp3', title: 'Spring 1 (Max Richter)' },
       { file: '1-seated-4-le-symbolique.mp3', title: 'Le symbolique' },
     ] },
-    { id: 'bridesmaids', label: 'Bridesmaids walking', sequence: false, start: 0, fadeIn: 'cross', tracks: [
+    { id: 'bridesmaids', label: 'Bridesmaids walking', sequence: false, start: 2.4, fadeIn: 'cross', tracks: [
       { file: '2-bridesmaids-le-reel.mp3', title: 'Le réel' },
     ] },
     { id: 'leigh', label: 'Leigh walking', sequence: false, start: 0, fadeIn: 'cross', tracks: [
