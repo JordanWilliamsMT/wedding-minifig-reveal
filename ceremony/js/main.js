@@ -23,10 +23,11 @@ function buildButtons() {
     button.disabled = true;
     button.setAttribute('aria-pressed', 'false');
     button.innerHTML = '<span class="cue__no"></span><span class="cue__body"><span class="cue__label"></span>'
-      + '<span class="cue__line"></span><span class="cue__stop"></span></span><span class="cue__bar"></span>';
+      + '<span class="cue__line"></span><span class="cue__note"></span><span class="cue__stop"></span></span><span class="cue__bar"></span>';
     button.querySelector('.cue__no').textContent = i + 1;
     button.querySelector('.cue__label').textContent = category.label;
     button.querySelector('.cue__stop').textContent = COPY.stopHint;
+    button.querySelector('.cue__note').textContent = COPY.notes[category.id] || '';
     button.addEventListener('click', () => player.press(category.id));
     li.append(button);
     list.append(li);
@@ -53,6 +54,7 @@ function render(state) {
     button.setAttribute('aria-pressed', String(isPlaying));
     button.disabled = !player.isReady(category.id);
     button.querySelector('.cue__line').textContent = lineFor(category, state);
+    button.querySelector('.cue__note').hidden = isPlaying || state.fading === category.id;
     if (!isPlaying) button.style.removeProperty('--progress');
   });
   resumeLine.hidden = !state.needsResume;

@@ -5,6 +5,10 @@ const { CATEGORIES, FADE } = self.CEREMONY;
 const DECK_COUNT = 3;
 const MS = 1000;
 const CLEANUP_SLACK_MS = 50; // slack after a fade before pausing the deck
+const DB_PER_DECADE = 20; // amplitude dB to linear gain
+
+const trackOf = (category, index) => category.tracks[index];
+const peakOf = (track) => 10 ** ((track.gainDb || 0) / DB_PER_DECADE); // a track's full-volume gain
 
 export function createPlayer(onChange) {
   const ctx = new (self.AudioContext || self.webkitAudioContext)();
@@ -25,7 +29,7 @@ export function createPlayer(onChange) {
     const gain = ctx.createGain();
     gain.gain.value = 0;
     ctx.createMediaElementSource(el).connect(gain).connect(ctx.destination);
-    return { el, gain, active: false, leaving: false, token: 0, lastUsed: 0, timer: 0 };
+    return { el, gain, active: false, leaving: false, token: 0, lastUsed: 0, timer: 0, seq: 0 };
   }
 
   const categoryOf = (id) => CATEGORIES.find((c) => c.id === id);
@@ -41,6 +45,7 @@ export function createPlayer(onChange) {
 
   function release(deck) {
     clearTimeout(deck.timer);
+    clearTimeout(deck.seq);
     deck.active = false;
     deck.leaving = false;
     deck.el.pause();
@@ -52,6 +57,7 @@ export function createPlayer(onChange) {
     deck.leaving = true;
     ramp(deck, 0, ms);
     clearTimeout(deck.timer);
+    clearTimeout(deck.seq);
     deck.timer = setTimeout(() => release(deck), ms + CLEANUP_SLACK_MS);
   }
 
@@ -87,6 +93,7 @@ export function createPlayer(onChange) {
     const { el } = deck;
     const start = index === 0 ? category.start : 0;
     const token = ++deck.token;
+    clearTimeout(deck.seq);
     clearTimeout(deck.timer); // a pending fade-out release must not pause the new track
     deck.active = true;
     deck.leaving = false;
@@ -98,7 +105,8 @@ export function createPlayer(onChange) {
     let seeked = !needsSeek;
     const go = () => {
       if (token !== deck.token || !playing || !seeked) return;
-      ramp(deck, 1, ms);
+      ramp(deck, peakOf(trackOf(category, index)), ms);
+      scheduleEnd(deck, category, index);
       if (outgoing) fadeOutDeck(outgoing.deck, outgoing.ms);
     };
     const onMeta = () => {
@@ -108,6 +116,40 @@ export function createPlayer(onChange) {
     if (needsSeek) el.addEventListener('seeked', () => { seeked = true; go(); }, { once: true });
     el.addEventListener('playing', () => { playing = true; go(); }, { once: true });
     el.play().catch(() => {});
+  }
+
+  // Where a song ends: its configured end, else the file's length.
+  const endOf = (deck, track) => track.end || deck.el.duration;
+
+  // Sequences only: fade the song out over its last seconds on the audio clock (exact, even with the
+  // screen off), start the next one at the same moment, and free the deck once it has ended.
+  function scheduleEnd(deck, category, index) {
+    if (!category.sequence) return;
+    const track = trackOf(category, index);
+    const remaining = Math.max(0, endOf(deck, track) - deck.el.currentTime);
+    const lead = Math.min(remaining, FADE.sequence / MS);
+    const g = deck.gain.gain;
+    const now = ctx.currentTime;
+    g.setValueAtTime(peakOf(track), now + remaining - lead);
+    g.linearRampToValueAtTime(0, now + remaining);
+    clearTimeout(deck.seq);
+    clearTimeout(deck.timer);
+    deck.seq = setTimeout(() => advance(deck, category, index), (remaining - lead) * MS);
+    deck.timer = setTimeout(() => finish(deck), remaining * MS + CLEANUP_SLACK_MS);
+  }
+
+  // The fade-out has begun: overlap the next song, if there is one.
+  function advance(deck, category, index) {
+    if (!current || current.deck !== deck) return;
+    deck.leaving = true;
+    if (index + 1 < category.tracks.length) startTrack(category, index + 1, FADE.sequence, null);
+  }
+
+  // The song's end: free its deck; the last song of a sequence leaves the player idle.
+  function finish(deck) {
+    release(deck);
+    if (current && current.deck === deck) current = null;
+    emit();
   }
 
   function startTrack(category, index, ms, outgoing) {
@@ -182,7 +224,8 @@ export function createPlayer(onChange) {
     if (!current) return 0;
     const { el } = current.deck;
     const start = current.index === 0 ? current.category.start : 0;
-    const span = el.duration - start;
+    const end = endOf(current.deck, trackOf(current.category, current.index));
+    const span = end - start;
     return span > 0 ? Math.min(1, Math.max(0, (el.currentTime - start) / span)) : 0;
   }
 
@@ -206,7 +249,12 @@ export function createPlayer(onChange) {
   }
 
   function skipToEnd(seconds) {
-    if (current) current.deck.el.currentTime = current.deck.el.duration - seconds;
+    if (!current) return;
+    const { deck, category, index } = current;
+    const track = trackOf(category, index);
+    deck.el.currentTime = endOf(deck, track) - seconds;
+    ramp(deck, peakOf(track), 0);
+    scheduleEnd(deck, category, index);
   }
 
   decks.forEach((d) => d.el.addEventListener('ended', () => onEnded(d)));
